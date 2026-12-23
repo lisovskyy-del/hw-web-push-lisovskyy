@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>PushReminders</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #1e293b; }
+        button { padding: 9px 16px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+        button:disabled { background: #cbd5e1; cursor: default; }
+        input { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+        form { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+        #reminder-text { flex: 1 1 240px; }
+        #reminder-seconds { width: 110px; }
+        #status { font-weight: 600; }
+        #reminder-error { color: #dc2626; min-height: 1.2em; }
+        li { margin: 6px 0; }
+    </style>
+</head>
+<body>
+    <h1>PushReminders</h1>
+    <p>Увімкніть, щоб отримувати нагадування, навіть коли вкладка закрита.</p>
+    <button id="enable" disabled>Увімкнути сповіщення</button>
+    <button id="disable" disabled>Вимкнути</button>
+    <p id="status">Перевірка...</p>
+
+    <h2>Нове нагадування</h2>
+    <form id="reminder-form">
+        <input id="reminder-text" type="text" placeholder="Що нагадати?" maxlength="200" required>
+        <input id="reminder-seconds" type="number" min="5" max="86400" value="10" required>
+        <button type="submit">Створити</button>
+    </form>
+    <p id="reminder-error"></p>
+
+    <h3>Нагадування</h3>
+    <ul id="reminders"></ul>
+
+    <h3>Показані сповіщення</h3>
+    <ul id="shown"></ul>
+
+    <script src="/app.js"></script>
+</body>
+</html>
